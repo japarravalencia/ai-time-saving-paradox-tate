@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The AI Time-Saving Paradox: How Unguided Generative AI Fuels Teacher Burnout and Cognitive Deskilling — Interactive Simulator</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 1.5rem auto; max-width: 1060px; padding: 0 1rem; color: #0f172a; background: #f8fafc; }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+    h1 { font-size: 1.25rem; margin: 0 0 0.35rem 0; color: #0c2340; }
+    .subtitle { font-size: 0.88rem; color: #475569; margin: 0 0 0.85rem 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.75rem 0; }
+    button { border: 1px solid #0f766e; background: #f0fdfa; color: #0f766e; padding: 0.4rem 0.75rem; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
+    button.active { background: #0f766e; color: #ffffff; }
+    .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin: 0.9rem 0; background: #f8fafc; padding: 0.85rem; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .slider-box label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: #334155; margin-bottom: 0.25rem; }
+    .slider-box input { width: 100%; accent-color: #0f766e; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.7rem; margin-top: 0.75rem; }
+    .metric { background: #f1f5f9; padding: 0.7rem; border-radius: 8px; }
+    .metric span { display: block; font-size: 0.75rem; color: #475569; }
+    .metric strong { font-size: 1.15rem; color: #0c2340; }
+    svg { width: 100%; height: 310px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: #334155; margin-top: 0.55rem; }
+    .dot { display: inline-block; width: 11px; height: 3px; vertical-align: middle; margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>The AI Time-Saving Paradox: How Unguided Generative AI Fuels Teacher Burnout and Cognitive Deskilling</h1>
+    <p class="subtitle">Interactive 13-stock System Dynamics explorer (Euler &Delta;t = 0.25 months, 0–48 months) linked to <code>TransversalidadCurricular.stmx</code>. Adjust policy levers below or select a scenario preset from the manuscript.</p>
+    <div class="controls" id="btns"></div>
+    <div class="sliders">
+      <div class="slider-box"><label>AI Use Intensity (u_AI) <span id="v_u">0.60</span></label><input id="s_u" type="range" min="0" max="1" step="0.05" value="0.60" /></div>
+      <div class="slider-box"><label>AI Guidance Quality (q_AI) <span id="v_q">0.70</span></label><input id="s_q" type="range" min="0" max="1" step="0.05" value="0.70" /></div>
+      <div class="slider-box"><label>External Test Pressure (P_ext) <span id="v_p">0.70</span></label><input id="s_p" type="range" min="0.2" max="1" step="0.05" value="0.70" /></div>
+      <div class="slider-box"><label>Mandatory Core Share (c_core) <span id="v_c">0.80</span></label><input id="s_c" type="range" min="0.3" max="1" step="0.05" value="0.80" /></div>
+      <div class="slider-box"><label>Recognition Sensitivity <span id="v_r">0.15</span></label><input id="s_r" type="range" min="0.05" max="0.4" step="0.05" value="0.15" /></div>
+    </div>
+    <div class="metrics" id="kpis"></div>
+  </div>
+  <div class="card">
+    <svg id="chart" viewBox="0 0 860 310"></svg>
+    <div class="legend">
+      <span><i class="dot" style="background:#0f766e"></i>Transversality Index &Phi;(t) (Target &Phi;* = 0.60)</span>
+      <span><i class="dot" style="background:#b91c1c"></i>Cognitive Deskilling C_desk(t)</span>
+      <span><i class="dot" style="background:#d97706"></i>Recent Burnout Share (x3 scale; limit b* = 0.15)</span>
+      <span><i class="dot" style="background:#1e3a8a"></i>Student Performance S_perf(t)</span>
+    </div>
+  </div>
+  <script>
+    const META = {"base": {"adoption_coefficient": 0.35, "burnout_coefficient": 0.25, "gamma_1": 0.1, "target_phi": 0.6, "burnout_limit": 0.15, "penalty_weight": 1000.0, "latch_time": 0.25, "payoff_penalty_weight": 10000.0, "external_test_pressure": 0.7, "pressure_ceiling": 0.7, "ai_use_intensity": 0.6, "ai_guidance_quality": 0.7, "ai_relief_effectiveness": 0.8, "admin_base_load": 0.15, "admin_pressure_coupling": 0.5, "fragmented_load_per_teacher": 0.06, "fragmentation_pressure_coupling": 0.5, "planning_load_base": 0.12, "hallucination_rate": 0.1, "mandatory_core_share": 0.8, "resistance_coefficient": 0.2, "deskilling_coefficient": 0.05, "deskilling_recovery_time": 12.0, "peer_diffusion_strength": 5.0, "burnout_memory_time": 12.0, "baseline_performance": 0.5, "performance_gain": 0.4, "performance_adjustment_time": 6.0, "recognition_sensitivity": 0.15, "recognition_decay_time": 12.0, "recognition_adoption_effect": 1.0, "recognition_burnout_relief": 0.5, "recognition_pressure_relief": 0.3, "capacity_growth_rate": 0.1, "capacity_relief_effectiveness": 0.8, "capacity_performance_boost": 0.25, "student_support_load_base": 0.22, "capacity_planning_relief": 0.5, "capacity_admin_relief": 0.3}, "presets": {"S0_Baseline": {"nombre": "S0: Baseline (Status Quo)", "cambios": {}}, "S1_Unguided_AI": {"nombre": "S1: Unguided High AI Use", "cambios": {"ai_use_intensity": 0.9, "ai_guidance_quality": 0.25}}, "S2_Guided_AI_Only": {"nombre": "S2: Guided AI Only", "cambios": {"ai_use_intensity": 0.9, "ai_guidance_quality": 0.9}}, "S3_Pressure_Relief": {"nombre": "S3: Test-Pressure & Core Relief", "cambios": {"external_test_pressure": 0.35, "mandatory_core_share": 0.55}}, "S4_Coordinated_Governance": {"nombre": "S4: Coordinated Governance", "cambios": {"ai_use_intensity": 0.9, "ai_guidance_quality": 0.9, "external_test_pressure": 0.35, "mandatory_core_share": 0.55, "recognition_sensitivity": 0.3}}, "E1_No_AI_High_Pressure": {"nombre": "E1: Extreme Zero AI + High Pressure", "cambios": {"ai_use_intensity": 0.0, "external_test_pressure": 0.95}}, "E2_Total_AI_Zero_Guidance": {"nombre": "E2: Extreme Total AI + Zero Guidance", "cambios": {"ai_use_intensity": 1.0, "ai_guidance_quality": 0.0}}}, "reality_check": {"rmse_phi_s4_vs_s0": 0.4138, "theil_u_phi_s4_vs_s0": 0.6519, "rmse_perf_s4_vs_s0": 0.0717, "e1_phi_48": 0.025, "e1_burn_max": 0.008, "e1_desk_48": 0.0, "e2_phi_48": 0.015, "e2_burn_max": 0.012, "e2_desk_48": 0.374}, "invarianza": {"S4_gt_S0_pct": 100.0, "S4_gt_S2_pct": 100.0, "S0_gt_S1_pct": 100.0}};
+    const presets = META.presets;
+    let activePreset = "S4_Coordinated_Governance";
+
+    function simularJS(cambios) {
+      const p = Object.assign({}, META.base, cambios || {});
+      let ft = 9.0, tt = 1.0, s_trad = 90.0, s_trans = 10.0;
+      let c_desk = 0.0, r_burn = 0.0, s_perf = p.baseline_performance, t_rec = 0.0, s_cap = 0.0;
+      const dt = 0.25, nSteps = 192;
+      const phiH = [], deskH = [], burnH = [], perfH = [];
+      let maxBurn = 0.0;
+
+      for (let step = 0; step <= nSteps; step++) {
+        const totT = ft + tt, totS = s_trad + s_trans;
+        const tShare = tt / totT, fShare = ft / totT, tsShare = s_trans / totS;
+        const mProm = p.ai_use_intensity * p.ai_guidance_quality;
+        const sup = p.ai_use_intensity * (1.0 - p.ai_guidance_quality);
+        const hal = p.hallucination_rate * p.ai_use_intensity;
+        const nres = p.mandatory_core_share * p.resistance_coefficient * p.ai_use_intensity;
+        const mDet = Math.min(1.0, sup + hal + nres + c_desk);
+        const press = Math.min(p.external_test_pressure, p.pressure_ceiling) * (1.0 - p.recognition_pressure_relief * t_rec);
+        const capCov = s_cap * tsShare;
+        const aiRel = p.ai_relief_effectiveness * mProm;
+        const admL = p.admin_base_load * (1.0 + p.admin_pressure_coupling * press) * (1.0 - p.capacity_admin_relief * capCov);
+        const fragL = p.fragmented_load_per_teacher * fShare * (1.0 + p.fragmentation_pressure_coupling * press);
+        const planL = p.planning_load_base * (1.0 - aiRel) * (1.0 - p.capacity_planning_relief * capCov);
+        const studL = p.student_support_load_base * (1.0 - p.capacity_relief_effectiveness * capCov);
+        const collab = Math.max(0.0, 1.0 - (admL + fragL + planL + studL));
+        const phi = tShare * (1.0 - (press / (1.0 + mProm * collab)));
+        const bShare = r_burn / totT;
+        maxBurn = Math.max(maxBurn, bShare);
+
+        phiH.push(phi); deskH.push(c_desk); burnH.push(bShare); perfH.push(s_perf);
+        if (step === nSteps) break;
+
+        const fAdopt = p.adoption_coefficient * (mProm / (1.0 + press)) * collab * fShare * (1.0 + p.peer_diffusion_strength * tShare) * (1.0 + p.recognition_adoption_effect * t_rec);
+        const fBurn = p.burnout_coefficient * press * (1.0 - collab / (1.0 + mDet)) * tShare * (1.0 - p.recognition_burnout_relief * t_rec);
+        const fStud = p.gamma_1 * tShare * s_trad;
+        const fDeskIn = p.deskilling_coefficient * sup * (1.0 - c_desk);
+        const fDeskOut = c_desk / p.deskilling_recovery_time;
+        const tPerf = p.baseline_performance + p.performance_gain * tsShare * (1.0 - mDet) * (1.0 + p.capacity_performance_boost * s_cap);
+        const fPerfAdj = (tPerf - s_perf) / p.performance_adjustment_time;
+        const perfImpr = (s_perf - p.baseline_performance) / (1.0 - p.baseline_performance);
+        const fRecIn = p.recognition_sensitivity * perfImpr * (1.0 - t_rec);
+        const fRecOut = t_rec / p.recognition_decay_time;
+        const fCapIn = p.capacity_growth_rate * (1.0 - mDet) * (1.0 - s_cap);
+        const fCapOut = (s_cap * fStud) / Math.max(s_trans, 1e-9);
+
+        tt = Math.max(0.0, tt + dt * (fAdopt - fBurn));
+        ft = Math.max(0.0, ft + dt * (fBurn - fAdopt));
+        s_trad = Math.max(0.0, s_trad - dt * fStud);
+        s_trans = Math.max(0.0, s_trans + dt * fStud);
+        c_desk = Math.max(0.0, Math.min(1.0, c_desk + dt * (fDeskIn - fDeskOut)));
+        r_burn = Math.max(0.0, r_burn + dt * (fBurn - r_burn / p.burnout_memory_time));
+        s_perf = Math.max(0.0, Math.min(1.0, s_perf + dt * fPerfAdj));
+        t_rec = Math.max(0.0, Math.min(1.0, t_rec + dt * (fRecIn - fRecOut)));
+        s_cap = Math.max(0.0, Math.min(1.0, s_cap + dt * (fCapIn - fCapOut)));
+      }
+      return {
+        phi: phiH, desk: deskH, burn: burnH, perf: perfH,
+        final: {
+          phi: phiH[phiH.length - 1],
+          tt_pct: 100.0 * tt / (ft + tt),
+          desk: c_desk,
+          max_burn: maxBurn,
+          perf: s_perf
+        }
+      };
+    }
+
+    const sU = document.getElementById("s_u"), sQ = document.getElementById("s_q"),
+          sP = document.getElementById("s_p"), sC = document.getElementById("s_c"), sR = document.getElementById("s_r");
+    const btns = document.getElementById("btns");
+
+    function applyPreset(pid) {
+      activePreset = pid;
+      const c = presets[pid].cambios || {};
+      sU.value = c.ai_use_intensity ?? META.base.ai_use_intensity;
+      sQ.value = c.ai_guidance_quality ?? META.base.ai_guidance_quality;
+      sP.value = c.external_test_pressure ?? META.base.external_test_pressure;
+      sC.value = c.mandatory_core_share ?? META.base.mandatory_core_share;
+      sR.value = c.recognition_sensitivity ?? META.base.recognition_sensitivity;
+      render();
+    }
+
+    Object.keys(presets).forEach((k) => {
+      const b = document.createElement("button");
+      b.textContent = presets[k].nombre;
+      b.onclick = () => applyPreset(k);
+      btns.appendChild(b);
+    });
+
+    [sU, sQ, sP, sC, sR].forEach(el => el.addEventListener("input", () => { activePreset = ""; render(); }));
+
+    function polyline(arr, scaleY = 1.0) {
+      const n = arr.length;
+      return arr.map((v, i) => {
+        const x = 55 + (i / Math.max(1, n - 1)) * 775;
+        const yVal = Math.max(0, Math.min(1, v * scaleY));
+        const y = 265 - yVal * 225;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+    }
+
+    function render() {
+      const keys = Object.keys(presets);
+      [...btns.children].forEach((b, idx) => b.classList.toggle("active", keys[idx] === activePreset));
+      document.getElementById("v_u").textContent = Number(sU.value).toFixed(2);
+      document.getElementById("v_q").textContent = Number(sQ.value).toFixed(2);
+      document.getElementById("v_p").textContent = Number(sP.value).toFixed(2);
+      document.getElementById("v_c").textContent = Number(sC.value).toFixed(2);
+      document.getElementById("v_r").textContent = Number(sR.value).toFixed(2);
+
+      const out = simularJS({
+        ai_use_intensity: Number(sU.value),
+        ai_guidance_quality: Number(sQ.value),
+        external_test_pressure: Number(sP.value),
+        mandatory_core_share: Number(sC.value),
+        recognition_sensitivity: Number(sR.value),
+      });
+      const f = out.final;
+      document.getElementById("kpis").innerHTML = `
+        <div class="metric"><span>Transversality &Phi;(48)</span><strong>${f.phi.toFixed(3)}</strong></div>
+        <div class="metric"><span>Transversal Teachers</span><strong>${f.tt_pct.toFixed(1)}%</strong></div>
+        <div class="metric"><span>Cognitive Deskilling</span><strong>${f.desk.toFixed(3)}</strong></div>
+        <div class="metric"><span>Peak Burnout Share</span><strong>${f.max_burn.toFixed(3)}</strong></div>
+        <div class="metric"><span>Student Performance</span><strong>${f.perf.toFixed(3)}</strong></div>
+      `;
+      const yTarget = 265 - 0.60 * 225;
+      document.getElementById("chart").innerHTML = `
+        <line x1="55" y1="265" x2="830" y2="265" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="55" y1="40" x2="55" y2="265" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="55" y1="${yTarget}" x2="830" y2="${yTarget}" stroke="#0f766e" stroke-dasharray="4,4" stroke-width="1" opacity="0.6"/>
+        <text x="62" y="${yTarget - 5}" font-size="11" fill="#0f766e">Target Phi* = 0.60</text>
+        <text x="15" y="269" font-size="11" fill="#64748b">0.0</text>
+        <text x="15" y="156" font-size="11" fill="#64748b">0.5</text>
+        <text x="15" y="45" font-size="11" fill="#64748b">1.0</text>
+        <text x="55" y="285" font-size="11" fill="#64748b">0 mo</text>
+        <text x="430" y="285" font-size="11" fill="#64748b">24 mo</text>
+        <text x="800" y="285" font-size="11" fill="#64748b">48 mo</text>
+        <polyline fill="none" stroke="#0f766e" stroke-width="2.6" points="${polyline(out.phi)}"/>
+        <polyline fill="none" stroke="#b91c1c" stroke-width="2.2" points="${polyline(out.desk)}"/>
+        <polyline fill="none" stroke="#d97706" stroke-width="2.0" stroke-dasharray="5,3" points="${polyline(out.burn, 3.0)}"/>
+        <polyline fill="none" stroke="#1e3a8a" stroke-width="2.0" stroke-dasharray="2,2" points="${polyline(out.perf)}"/>
+      `;
+    }
+    applyPreset("S4_Coordinated_Governance");
+  </script>
+</body>
+</html>
